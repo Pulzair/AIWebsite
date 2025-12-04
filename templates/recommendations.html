@@ -1,0 +1,56 @@
+<!-- templates/recommendations.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-2xl font-bold">Recommended Movies</h1>
+            <a href="/" class="px-3 py-2 bg-gray-200 rounded hover:bg-gray-300">Home</a>
+        </div>
+
+        {% if saved_count == 0 %}
+        <p class="mb-6">You have no saved movies yet. Add some movies then come back.</p>
+        {% endif %}
+
+        {% if recommendations %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for r in recommendations %}
+            <div class="bg-white p-4 rounded-lg shadow flex gap-4">
+                {% if r.poster %}
+                <img src="{{ r.poster }}" alt="{{ r.title }}" class="w-24 h-36 object-cover rounded">
+                {% endif %}
+                <div class="flex-1">
+                    <h2 class="text-lg font-semibold">{{ r.title }}</h2>
+                    {% if r.reason %}
+                    <p class="text-gray-700 mt-2">{{ r.reason }}</p>
+                    {% endif %}
+                    <div class="mt-4">
+                        <form action="/add-movie" method="post" class="inline">
+                            <input type="hidden" name="movie_id" value="{{ r.id }}">
+                            <label for="rating-{{ r.id }}" class="text-sm mr-2">Rating</label>
+                            <select id="rating-{{ r.id }}" name="rating" class="border rounded px-2 py-1 mr-2">
+                                <option value="5">5 stars -- EPIC</option>
+                                <option value="4">4 stars -- GREAT</option>
+                                <option value="3" selected>3 stars -- GOOD</option>
+                                <option value="2">2 -- SUCKY</option>
+                                <option value="1">1 -- LE HORRIBLE</option>
+                            </select>
+                            <button type="submit" class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600">Add</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray-700">No recommendations available right now. Try again later.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

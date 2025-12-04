@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+httpx
+pydantic
+python-multipart
+python-dotenv
+ruff
+pytest
+pytest-mock
+openai
+flask 
+flask-cors
